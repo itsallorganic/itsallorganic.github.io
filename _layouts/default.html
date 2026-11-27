@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <title>{{ page.title | default: site.title | escape }}{% unless page.title == site.title %} | HORIZON{% endunless %}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F01FKEWGP6"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F01FKEWGP6');</script>
+  <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</head>
+<body class="{{ page.body_class | default: 'inner-page' }}">
+  <div id="background-container" aria-hidden="true"></div>
+  <div id="dim-overlay" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="logo" href="{{ '/' | relative_url }}">HORIZON</a>
+    <nav aria-label="Main navigation"><ul>
+      <li><a href="{{ '/' | relative_url }}#hero">Home</a></li>
+      <li><a href="{{ '/' | relative_url }}#monthly">Monthly</a></li>
+      <li><a href="{{ '/archive/' | relative_url }}">Archive</a></li>
+      <li><a href="{{ '/connect/' | relative_url }}">Connect</a></li>
+    </ul></nav>
+  </header>
+  <main id="main-content">{{ content }}</main>
+</body>
+</html>

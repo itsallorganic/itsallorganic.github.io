@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="glass article-panel">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="edition">{{ page.date | date: "%B %Y" }} Edition</p>
+  <button id="speakBtn" class="audio-btn" type="button" hidden>▶ Listen to Article</button>
+  <p id="audio-status" class="audio-status" role="status"></p>
+  <div class="article-content" id="articleText">{{ content }}</div>
+  {% assign latest = site.articles | sort: 'date' | last %}
+  {% if page.url == latest.url %}
+  <a class="back-link" href="{{ '/' | relative_url }}#monthly">← Back to Home</a>
+  {% else %}
+  <a class="back-link" href="{{ '/archive/' | relative_url }}">← Back to Archive</a>
+  {% endif %}
+</article>
