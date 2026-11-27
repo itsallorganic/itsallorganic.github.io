@@ -1,0 +1,16 @@
+---
+layout: default
+title: HORIZON
+body_class: home-page
+---
+<section id="hero"><div class="hero-copy"><h1>The Majestic Silence</h1><p>Welcome to the digital sanctuary.</p></div></section>
+<section id="monthly"><div class="glass monthly-panel">
+  <h2>Article of the Month</h2>
+  {% assign latest = site.articles | sort: 'date' | last %}
+  {% if latest %}
+    <p class="article-meta">{{ latest.date | date: "%B %Y" }} Edition</p>
+    <h3>{{ latest.title | escape }}</h3>
+    <p>{{ latest.summary | escape }}</p>
+    <a class="read-more-btn" href="{{ latest.url | relative_url }}">Read Full Article</a>
+  {% else %}<p>No articles published yet.</p>{% endif %}
+</div></section>

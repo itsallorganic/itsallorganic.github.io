@@ -1,0 +1,17 @@
+title: HORIZON
+description: The Majestic Silence
+markdown: kramdown
+collections_dir: content
+collections:
+  articles:
+    output: true
+    permalink: /articles/:name/
+defaults:
+  - scope:
+      path: ""
+      type: articles
+    values:
+      layout: article
+exclude:
+  - README.md
+  - content/ARTICLE-TEMPLATE.md
