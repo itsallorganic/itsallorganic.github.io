@@ -1,0 +1,16 @@
+---
+layout: default
+title: Archive
+---
+<section class="archive-container">
+  <h1>Past Articles</h1>
+  {% assign older = site.articles | sort: 'date' | reverse %}
+  {% for article in older offset:1 %}
+    <article class="glass archive-item">
+      <p class="article-meta">{{ article.date | date: "%B %Y" }} Edition</p>
+      <h2>{{ article.title | escape }}</h2>
+      <p>{{ article.summary | escape }}</p>
+      <a class="read-more-btn" href="{{ article.url | relative_url }}">Read Archive →</a>
+    </article>
+  {% else %}<p class="glass">No archived articles yet.</p>{% endfor %}
+</section>

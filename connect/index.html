@@ -1,0 +1,15 @@
+---
+layout: default
+title: Connect
+body_class: connect-page
+---
+<section class="glass contact-panel">
+  <h1>Get in Touch</h1>
+  <form action="https://formspree.io/f/xykzbjla" method="POST">
+    <label for="name">Name</label><input id="name" name="name" autocomplete="name" required>
+    <label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" required>
+    <label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  <a class="back-link" href="{{ '/' | relative_url }}">← Back to Home</a>
+</section>
